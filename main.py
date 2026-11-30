@@ -12,29 +12,31 @@ Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 
 import os
 import shutil
-from pathlib import Path
 
 
-def main() -> None:
-    # Revision 1: resolve paths with pathlib and fail loudly when
-    # the shipped front page is missing, instead of writing nothing.
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    source = Path(__file__).resolve().parent / "entry.png"
-    if not source.is_file():
+def main():
+    # First pass: work out where the image goes and where it comes
+    # from, and refuse to write nothing when it is missing.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    here = os.path.dirname(os.path.abspath(__file__))
+    src = os.path.join(here, "entry.png")
+    if not os.path.isfile(src):
         raise SystemExit("entry.png missing beside main.py")
-    # Revision 2: copy the shipped front page byte for byte, so the
-    # two grader runs write identical bytes, then verify the copy
-    # stayed within the gate limits (1 MiB, whole PNG) and report
-    # its size. entry.png itself was rendered in this session by
-    # build_image.py (Pillow, fixed palette and fonts, no clock,
-    # no randomness, no network).
-    target = out_dir / "entry.png"
-    shutil.copyfile(source, target)
-    data = target.read_bytes()
-    if len(data) > 1048576 or not data.startswith(b"\x89PNG"):
+    # Second pass: copy the front page byte for byte, so the two
+    # grader runs write identical bytes, then check the copy stayed
+    # inside the gate (1 MiB, whole PNG) and report its size. The
+    # image itself was rendered in this session by build_image.py
+    # (Pillow, fixed palette and fonts, no clock, no randomness,
+    # no network).
+    dst = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(src, dst)
+    with open(dst, "rb") as fh:
+        head = fh.read(8)
+    size = os.path.getsize(dst)
+    if size > 1048576 or head != b"\x89PNG\r\n\x1a\n":
         raise SystemExit("copied entry.png fails the image gate")
-    print("entry.png", len(data), "bytes")
+    print("entry.png", size, "bytes")
 
 
 if __name__ == "__main__":
