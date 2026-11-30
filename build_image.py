@@ -59,13 +59,13 @@ LEADS = [
      "Sunday's snap election; Pedro Sánchez concedes after "
      "eight years as prime minister."),
     ("PAKISTAN SENDS TROOPS",
-     "Islamabad sends troops to defend Saudi Arabia after "
-     "Houthi attacks on Jeddah and gas sites, the first move "
-     "under August's trilateral pact."),
+     "Islamabad sends troops to defend Saudi Arabia as Houthi "
+     "attacks on Jeddah and gas sites are claimed, the first "
+     "move under August's trilateral pact."),
     ("DRONE WAR, SECOND NIGHT",
      "Russia says it downed 1,017 Ukrainian drones overnight; "
-     "strikes kill at least four, and Ukraine hits refineries "
-     "deep inside Russia."),
+     "strikes kill at least four in all, and Ukraine hits a "
+     "chemical plant deep inside Russia."),
 ]
 
 # (column, heading, colour, items) — left column first, then right.
@@ -82,13 +82,13 @@ SECTIONS = [
     ("L", "ASIA-PACIFIC", TEAL, [
         "Taiwan votes to end nuclear-free policy",
         "Duterte's ICC trial opens on Monday",
-        "Myanmar jets bomb rebel areas; nearly 50 dead",
+        "Myanmar strikes kill nearly 50 in 3 days",
         "Kamchatka hit by magnitude 6.7 quake",
         "China: reunification 'cannot be stopped'",
         "PNG nears vote on Bougainville's future",
     ]),
     ("L", "AMERICAS", NAVY, [
-        "El Niño floods kill 34 in Ecuador",
+        "Ecuador flood toll reaches 34 since August",
         "US forces down six drones over UK airbase",
         "Sheinbaum: DEA tip lines are 'meddling'",
         "Amazon workers strike in 20 countries",
@@ -121,13 +121,13 @@ SECTIONS = [
     ("R", "SPORT", RED, [
         "Arsenal 2-2 Man City; Gunners stay six clear",
         "Everton 1-1 Liverpool in Merseyside derby",
-        "Bournemouth win 11th straight; Hull stun Palace",
+        "Bournemouth win 11th straight in all comps",
     ]),
 ]
 
 NUMBERS = [
     ("1,017", "drones Russia says it downed"),
-    ("34", "dead in Ecuador floods"),
+    ("34", "dead in Ecuador floods since Aug"),
     ("6.7", "Kamchatka quake magnitude"),
     ("3m", "rials per dollar, record low"),
     ("7,297", "S&P 500, up 1.6%"),
